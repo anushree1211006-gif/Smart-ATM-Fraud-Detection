@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Withdraw Money</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<section class="login-section">
+    <div class="login-box">
+
+        <h1>Withdraw Money</h1>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form action="/withdraw" method="POST"  id="withdrawForm">
+
+            <input type="hidden" name="account_number"
+                   value="{{ account_number }}">
+
+            <label>Enter Amount</label>
+
+            <input type="number" name="amount"  id="amount"
+                   min="1" step="0.01" required>
+
+            <button type="submit">Withdraw</button>
+
+        </form>
+
+        <br>
+
+        <a href="/dashboard?account_number={{ account_number }}">
+            Back to Dashboard
+        </a>
+
+    </div>
+</section>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

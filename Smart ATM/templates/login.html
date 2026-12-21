@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecureBank Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>SecureBank</h2>
+        <a href="/" class="login-btn">Home</a>
+    </nav>
+
+    <section class="login-section">
+        <div class="login-box">
+
+            <h1>Customer Login</h1>
+            <p>Access your secure banking account</p>
+
+            {% if error %}
+                <p style="color:red;">{{ error }}</p>
+            {% endif %}
+
+            <form action="/login" method="POST">
+
+                <label>Account Number</label>
+                <input type="text" name="account_number"
+                       placeholder="Enter account number" required>
+
+                <label>PIN</label>
+                <input type="password" name="pin"
+                       placeholder="Enter PIN" maxlength="4" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="login-note">
+                Your account is protected by Smart Fraud Detection.
+            </p>
+
+        </div>
+    </section>
+
+</body>
+</html>

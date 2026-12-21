@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Statement</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <section class="login-section">
+        <div class="login-box">
+
+            <h1>Mini Statement</h1>
+            <p>Account: {{ account_number }}</p>
+
+            {% if transactions %}
+                {% for t in transactions %}
+                    <div class="service-card">
+                        <h3>{{ t.type }}</h3>
+                        <p>Amount: ₹{{ t.amount }}</p>
+                        <p>Balance: ₹{{ t.balance }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No transactions available.</p>
+            {% endif %}
+            <a href="/statement?account_number={{ account_number }}" class="start-btn">View Statement</a>
+            <a href="/dashboard?account_number={{ account_number }}">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>SecureBank Admin</h2>
+    <a href="/" class="login-btn">Home</a>
+</nav>
+
+<section class="services">
+
+    <h1>Admin Dashboard</h1>
+<div class="service-container">
+
+    <div class="service-card">
+        <h3>Total Transactions</h3>
+        <h2>{{ total_transactions }}</h2>
+    </div>
+
+    <div class="service-card">
+        <h3>Suspicious Accounts</h3>
+        <h2 style="color:red;">{{ suspicious_count }}</h2>
+    </div>
+
+    <div class="service-card">
+        <h3>Locked Accounts</h3>
+        <h2>{{ locked_count }}</h2>
+    </div>
+
+</div>
+    <div class="service-card">
+        <h3>Total Successful Transactions</h3>
+        <h2>{{ total_transactions }}</h2>
+    </div>
+
+    <h2>All Customer Accounts</h2>
+
+    <div class="service-container">
+
+        {% for acc_no, account in accounts.items() %}
+
+        <div class="service-card">
+
+            <h3>{{ account.name }}</h3>
+
+            <p>Account Number: {{ acc_no }}</p>
+
+            <p>Status: {{ account.status }}</p>
+
+            <p>Balance: ₹{{ account.balance }}</p>
+
+            <p>
+                {% if account.suspicious %}
+                    <span style="color:red;">Suspicious Activity</span>
+                {% else %}
+                    Normal Activity
+                {% endif %}
+            </p>
+{% if account.suspicious %}
+    <a href="/reset_suspicious/{{ acc_no }}"
+       class="start-btn">
+        Reset Alert
+    </a>
+{% endif %}
+            {% if account.status == "locked" %}
+                <a href="/unlock/{{ acc_no }}" class="start-btn">
+                    Unlock Account
+                </a>
+            {% endif %}
+{% if account.suspicious == True %}
+    <p style="color:red; font-weight:bold;">
+        ⚠ Suspicious Activity Detected!
+    </p>
+{% else %}
+    <p style="color:green;">
+        Normal Activity
+    </p>
+{% endif %}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>SecureBank</h2>
+        <a href="/login" class="login-btn">Logout</a>
+    </nav>
+
+    <section class="services">
+        <h1>Welcome, {{ name }}!</h1>
+        <p>Account Number: {{ account_number }}</p>
+{% if success %}
+<p style="color:green;">{{ success }}</p>
+{% endif %}
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if false %}
+<p></p>
+{% endif %}
+        <div class="service-container">
+
+            <div class="service-card">
+                <h3>Account Balance</h3>
+                <h2>₹ {{ balance }}</h2>
+            </div>
+
+            <div class="service-card action-card">
+                <h3>Deposit</h3>
+                <p>Deposit money into your account.</p>
+                <a href="/deposit?account_number={{ account_number }}"
+       class="start-btn">Deposit Now</a>
+            </div>
+
+            <div class="service-card action-card">
+                <h3>Withdraw</h3>
+                <p>Withdraw money from your account.</p>
+                 <a href="/withdraw?account_number={{ account_number }}"
+       class="start-btn">Withdraw Now</a>
+            </div>
+
+            <div class="service-card action-card">
+                <h3>Mini Statement</h3>
+                <p>View recent transactions.</p>
+                 <a href="/statement?account_number={{ account_number }}"
+       class="start-btn">View Statement</a>
+            </div>
+
+            <div class="service-card">
+    <h3>Change PIN</h3>
+    <p>Update your ATM PIN securely.</p>
+
+    <a href="/change_pin?account_number={{ account_number }}"
+       class="start-btn">
+        Change PIN
+    </a>
+</div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
